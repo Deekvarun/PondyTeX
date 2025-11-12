@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PondyTeX Services — LaTeX Typesetting & XML Conversion</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+
+  <!-- MathJax for rendering LaTeX math inline -->
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$','$'], ['\\(','\\)']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+  <style>
+    :root{
+      --bg:#f7f8fb; --card:#ffffff; --accent:#0b66ff; --muted:#6b7280; --glass: rgba(255,255,255,0.7);
+      --gold: #f3c565;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#eef2ff);color:#0f172a;-webkit-font-smoothing:antialiased}
+    header{background:var(--card);box-shadow:0 6px 18px rgba(10,10,20,0.06);padding:18px 28px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:50}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .logo svg{width:56px;height:56px}
+    .brand{font-family:Merriweather, serif;font-size:20px;font-weight:700;line-height:1}
+    nav{margin-left:auto}
+    nav a{margin-left:14px;color:var(--muted);text-decoration:none;font-weight:600}
+    .container{max-width:1200px;margin:28px auto;padding:0 20px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:26px;align-items:center}
+    .card{background:var(--card);border-radius:12px;padding:22px;box-shadow:0 6px 18px rgba(10,10,20,0.04)}
+    h1{margin:0 0 8px 0;font-size:32px}
+    p.lead{color:var(--muted);margin:0 0 18px 0}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600}
+    .secondary{background:transparent;border:1px solid #e6eefc;padding:10px 14px;border-radius:8px;color:var(--accent)}
+    .samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+    .sample{padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);display:flex;flex-direction:column;gap:10px}
+    .sample small{color:var(--muted)}
+    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .price{padding:18px;border-radius:12px;border:1px solid rgba(12,38,72,0.06)}
+    .price h3{margin:0 0 8px 0}
+    .price .cost{font-size:20px;font-weight:700}
+    form{display:grid;gap:12px}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid #e6eefc;font-size:14px}
+    input[type=file]{padding:6px}
+    footer{padding:28px 0;color:var(--muted);text-align:center;margin-top:28px}
+    pre.code{background:#0f172a05;padding:12px;border-radius:8px;color:#0b1220;overflow:auto}
+    .svg-hero{width:100%;height:100%;max-height:420px;border-radius:10px;display:block}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+    .feature{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff)}
+    .gold{color:var(--gold)}
+    @media(max-width:980px){.hero{grid-template-columns:1fr;gap:18px}.brand{font-size:18px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#/" class="logo" onclick="navigate(event,'/')">
+      <!-- Updated compact globe emblem (vector) -->
+      <svg viewBox="0 0 120 120" role="img" aria-label="PondyTeX logo" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g" cx="30%" cy="25%">
+            <stop offset="0%" stop-color="#6fa0ff"/>
+            <stop offset="100%" stop-color="#0b66ff"/>
+          </radialGradient>
+          <linearGradient id="goldGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#f9e1a0"/>
+            <stop offset="1" stop-color="#cfa047"/>
+          </linearGradient>
+        </defs>
+        <rect rx="16" width="120" height="120" fill="#0f172a10"/>
+        <circle cx="60" cy="56" r="34" fill="url(#g)"/>
+        <g stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.8" fill="none">
+          <ellipse cx="60" cy="56" rx="30" ry="10"/>
+          <ellipse cx="60" cy="56" rx="18" ry="28"/>
+          <line x1="60" y1="26" x2="60" y2="86"/>
+        </g>
+        <text x="60" y="62" font-family="Merriweather, serif" font-weight="700" font-size="26" fill="url(#goldGrad)" text-anchor="middle">PondyTeX</text>
+      </svg>
+      <div>
+        <div class="brand">PondyTeX <span style="font-size:12px;color:var(--muted);font-weight:600;display:block">Typesetting & XML Conversion</span></div>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#/" onclick="navigate(event,'/')">Home</a>
+      <a href="#/services" onclick="navigate(event,'/services')">Services</a>
+      <a href="#/samples" onclick="navigate(event,'/samples')">Samples</a>
+      <a href="#/pricing" onclick="navigate(event,'/pricing')">Pricing</a>
+      <a href="#/contact" onclick="navigate(event,'/contact')">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container" id="app">
+    <!-- Router will populate -->
+  </main>
+
+  <footer>
+    © <span id="year"></span> PondyTeX Services — LaTeX typesetting, XML/TEI conversion, EPUB & publishing-ready files.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Simple client-side router for a multi-page feel (single-file) */
+    const routes = {
+      '/': homePage,
+      '/services': servicesPage,
+      '/samples': samplesPage,
+      '/pricing': pricingPage,
+      '/contact': contactPage
+    };
+
+    function navigate(e,path){
+      if(e) e.preventDefault();
+      history.pushState({},'', '#'+path);
+      render(path);
+    }
+
+    window.addEventListener('popstate',()=>{
+      const hash = location.hash.replace('#','') || '/';
+      render(hash);
+    });
+
+    function render(path){
+      const p = path || location.hash.replace('#','') || '/';
+      const page = routes[p] || notFoundPage;
+      document.getElementById('app').innerHTML = page();
+      // allow MathJax to typeset new content if present
+      if(window.MathJax && MathJax.typesetPromise){
+        MathJax.typesetPromise().catch(()=>{ /* ignore mathjax error */ });
+      }
+      window.scrollTo(0,0);
+    }
+
+    // --- Page templates ---
+
+    function homePage(){
+      return `
+      <section class="hero">
+        <!-- Left: Illustration (SVG) showing books, globe, and equations -->
+        <div class="card" style="overflow:hidden;">
+          <svg class="svg-hero" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Books, globe and equations illustration">
+            <defs>
+              <linearGradient id="sky" x1="0" x2="1"><stop offset="0" stop-color="#eef6ff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+              <radialGradient id="glow" cx="30%" cy="25%"><stop offset="0" stop-color="#fff9e6"/><stop offset="1" stop-color="#f3c565"/></radialGradient>
+            </defs>
+
+            <!-- background -->
+            <rect width="1200" height="700" fill="url(#sky)"/>
+
+            <!-- stylized stack of books -->
+            <g transform="translate(120,200)">
+              <rect x="0" y="120" width="420" height="32" rx="6" fill="#fff" stroke="#dbe7ff"/>
+              <rect x="10" y="80" width="400" height="36" rx="6" fill="#f7fbff" stroke="#cfe0ff"/>
+              <rect x="20" y="40" width="380" height="40" rx="6" fill="#ffffff" stroke="#c7dbff"/>
+              <rect x="30" y="0" width="360" height="44" rx="6" fill="#ffffff" stroke="#bed3ff"/>
+              <g font-family="Georgia, serif" font-weight="700" font-size="28" fill="#0b66ff">
+                <text x="44" y="68">LaTeX</text>
+                <text x="44" y="108">TikZ</text>
+                <text x="44" y="148">XML / JATS</text>
+                <text x="44" y="188">EPUB</text>
+              </g>
+            </g>
+
+            <!-- globe behind books -->
+            <g transform="translate(600,220)">
+              <circle cx="0" cy="0" r="160" fill="#2d4e8c"/>
+              <ellipse cx="0" cy="0" rx="160" ry="60" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+              <g stroke="rgba(255,255,255,0.18)" stroke-width="2" fill="none">
+                <ellipse cx="0" cy="0" rx="160" ry="110"/>
+                <ellipse cx="0" cy="0" rx="95" ry="160" transform="rotate(18)"/>
+                <ellipse cx="0" cy="0" rx="60" ry="160" transform="rotate(-18)"/>
+              </g>
+              <text x="0" y="10" font-family="Merriweather, serif" font-size="36" fill="url(#glow)" font-weight="700" text-anchor="middle">PondyTeX</text>
+            </g>
+
+            <!-- floating math equations -->
+            <g font-family="Georgia, serif" font-size="26" fill="#0b66ff" font-weight="600" opacity="0.95">
+              <text x="880" y="120">$E = mc^2$</text>
+              <text x="880" y="170">$\int_a^b f(x)\,dx$</text>
+              <text x="880" y="220">$\displaystyle \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$</text>
+              <text x="880" y="270">$\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$</text>
+            </g>
+
+            <!-- subtle grid/lines -->
+            <g stroke="#e6f0ff" stroke-width="1" opacity="0.6">
+              <line x1="40" y1="620" x2="1160" y2="620"/>
+              <line x1="40" y1="630" x2="1160" y2="630"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right: Pitch, CTA, downloads -->
+        <aside class="card">
+          <h1>Professional LaTeX Typesetting & XML Conversion</h1>
+          <p class="lead">We transform manuscripts, technical articles and books into publication-ready LaTeX, XML (JATS / TEI), EPUB and print PDF — with expert handling of math, figures and automated build workflows.</p>
+
+          <div class="cta" style="margin-bottom:12px">
+            <a class="btn" href="#/contact" onclick="navigate(event,'/contact')">Get a Quote</a>
+            <a class="secondary" href="#/samples" onclick="navigate(event,'/samples')">View Samples</a>
+          </div>
+
+          <div style="margin-top:8px">
+            <strong>Quick downloads</strong>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <a class="btn" href="/assets/PondyTeX-Brochure.pdf" download>Brochure (PDF)</a>
+              <a class="secondary" href="/assets/sample-article.pdf" download>Sample Article</a>
+            </div>
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">(Replace <code>/assets/...</code> with your files.)</div>
+          </div>
+
+          <hr style="margin:16px 0">
+
+          <h3 style="margin:0 0 8px 0">LaTeX / TikZ starter (compile locally)</h3>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Copy this snippet into Overleaf or a local project and compile with <code>xelatex</code> or <code>lualatex</code> for system fonts (or remove <code>fontspec</code> for pdflatex).</div>
+          <pre class="code"><code>\documentclass[tikz,border=2pt]{standalone}
+\usepackage{tikz}
+\usepackage{fontspec} % xelatex/lualatex
+\begin{document}
+\begin{tikzpicture}
+  % globe
+  \shade[ball color=blue!65] (0,0) circle (2.0cm);
+  % grid
+  \draw[white,opacity=0.25] (-1.8,0) arc (180:0:1.8cm);
+  \draw[white,opacity=0.18] (-1.4,-0.6) arc (200:-20:1.6cm);
+  % books stack
+  \draw[fill=white] (-3.6,-2.2) rectangle (1.8,-1.6);
+  \node[font=\sffamily\bfseries,scale=0.8,white] at (0,0) {PondyTeX};
+\end{tikzpicture}
+\end{document}</code></pre>
+
+          <div style="margin-top:10px">
+            <strong>Rendered math examples</strong>
+            <div style="margin-top:6px;color:var(--muted)">
+              Inline math: $E = mc^2$, and displayed:
+              <div style="margin-top:8px">$$
+                \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}
+              $$</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- brief features below hero -->
+      <section style="margin-top:18px">
+        <div class="feature-grid">
+          <div class="feature">
+            <strong>Math-first typesetting</strong>
+            <div style="color:var(--muted);font-size:14px;margin-top:6px">Precise rendering of inline and display math, complex equation numbering and cross-references.</div>
+          </div>
+          <div class="feature">
+            <strong>XML & JATS conversion</strong>
+            <div style="color:var(--muted);font-size:14px;margin-top:6px">Validated XML conversion for journals and repositories (JATS/TEI).</div>
+          </div>
+          <div class="feature">
+            <strong>Automated builds</strong>
+            <div style="color:var(--muted);font-size:14px;margin-top:6px">Dockerized and CI-friendly pipelines for reproducible PDFs and EPUBs.</div>
+          </div>
+        </div>
+      </section>
+      `;
+    }
+
+    function servicesPage(){
+      return `
+      <section>
+        <div class="card">
+          <h2>Our Services</h2>
+          <p class="lead">We offer a full range of publishing-ready services tailored to academic and technical documents.</p>
+          <ul>
+            <li><strong>LaTeX Template Design</strong> — custom class files, journal template conversions, Beamer slides.</li>
+            <li><strong>Typesetting</strong> — books, monographs, journals, thesis formatting, consistent cross-referencing and indexing.</li>
+            <li><strong>XML Conversion</strong> — TEI, JATS, custom XML targets from LaTeX/Word/HTML; validation and DTD/Schema support.</li>
+            <li><strong>Math & Figures</strong> — MathML/LaTeX math, TikZ illustrations, vector figure clean-up and SVG/PNG export.</li>
+            <li><strong>eBook & Print Prep</strong> — EPUB generation, PDF/X, PDF/A, print-ready PDFs with bleeds.</li>
+            <li><strong>Automation</strong> — CI pipelines, Git-based builds, Dockerized compilation for reproducible builds.</li>
+          </ul>
+        </div>
+      </section>
+      `;
+    }
+
+    function samplesPage(){
+      return `
+      <section>
+        <div class="card">
+          <h2>Sample Work</h2>
+          <p class="lead">Download these sample deliverables to see output quality and file structure.</p>
+
+          <div class="samples">
+            <div class="sample">
+              <strong>Journal Article (PDF)</strong>
+              <small>Typeset article with complex math and two-column layout</small>
+              <a class="btn" href="/assets/sample-article.pdf" download="sample-article.pdf">Download PDF</a>
+            </div>
+
+            <div class="sample">
+              <strong>Book Chapter (LaTeX Source ZIP)</strong>
+              <small>Source files, BibTeX, and build script</small>
+              <a class="btn" href="/assets/sample-chapter.zip" download="sample-chapter.zip">Download ZIP</a>
+            </div>
+
+            <div class="sample">
+              <strong>XML Conversion (JATS)</strong>
+              <small>Converted XML and stylesheet</small>
+              <a class="btn" href="/assets/sample-jats.zip" download="sample-jats.zip">Download XML</a>
+            </div>
+
+            <div class="sample">
+              <strong>EPUB</strong>
+              <small>eBook output with images and math</small>
+              <a class="btn" href="/assets/sample.epub" download="sample.epub">Download EPUB</a>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;color:var(--muted)">Note: replace the <code>/assets/...</code> placeholder URLs with your real sample file paths on your server.</div>
+        </div>
+      </section>
+      `;
+    }
+
+    function pricingPage(){
+      return `
+      <section>
+        <div class="card">
+          <h2>Pricing</h2>
+          <p class="lead">Transparent pricing. Contact for custom quotes for large projects.</p>
+
+          <div class="pricing-grid">
+            <div class="price">
+              <h3>Basic Typesetting</h3>
+              <div class="cost">₹2,500 — ₹6,000</div>
+              <p class="lead">Per article (up to 8 pages). Includes layout, basic copyediting, and references formatting.</p>
+              <ul>
+                <li>One revision</li>
+                <li>Standard journal template</li>
+              </ul>
+            </div>
+
+            <div class="price">
+              <h3>Advanced / Book</h3>
+              <div class="cost">From ₹12,000</div>
+              <p class="lead">Long-form works, chapters, and books. Price depends on complexity and graphics.</p>
+            </div>
+
+            <div class="price">
+              <h3>XML Conversion</h3>
+              <div class="cost">₹1,200 — ₹5,000</div>
+              <p class="lead">Per article conversion to JATS/TEI. Validation and DTD support included.</p>
+            </div>
+
+            <div class="price">
+              <h3>Automation & CI Setup</h3>
+              <div class="cost">Fixed ₹8,500</div>
+              <p class="lead">One-time project to set up reproducible LaTeX builds (Git/Docker/CI).</p>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">All prices indicative — final quote will depend on page count, complexity, and deadlines. For an exact quote, please use the inquiry form on the Contact page.</div>
+        </div>
+      </section>
+      `;
+    }
+
+    function contactPage(){
+      return `
+      <section>
+        <div class="card">
+          <h2>Inquiry Form</h2>
+          <p class="lead">Tell us about your project and we'll send a tailored quote.</p>
+
+          <!-- Example form uses Formspree. Replace the action with your form handler or backend endpoint. -->
+          <form id="inquiryForm" action="https://formspree.io/f/your-form-id" method="POST" enctype="multipart/form-data" onsubmit="onSubmit(event)">
+            <label>Full name<input name="name" type="text" required placeholder="Your name"></label>
+            <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+            <label>Service<select name="service">
+              <option>LaTeX Typesetting</option>
+              <option>XML/TEI Conversion</option>
+              <option>EPUB / eBook</option>
+              <option>Automation / CI</option>
+              <option>Other</option>
+            </select></label>
+            <label>Estimated budget<select name="budget">
+              <option>Under ₹5,000</option>
+              <option>₹5,000 - ₹15,000</option>
+              <option>₹15,000 - ₹50,000</option>
+              <option>Above ₹50,000</option>
+            </select></label>
+            <label>Project details<textarea name="details" rows="6" placeholder="Brief project description, deadlines, number of pages, file types..." required></textarea></label>
+            <label>Attach files (optional)<input type="file" name="attachment" /></label>
+
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <button class="btn" type="submit">Send Inquiry</button>
+              <button class="secondary" type="button" onclick="resetForm()">Reset</button>
+            </div>
+
+            <div id="formStatus" style="margin-top:10px;color:var(--muted)"></div>
+          </form>
+        </div>
+
+        <div style="margin-top:14px;font-size:13px;color:var(--muted)">Prefer email? Write to <a href="mailto:contact@pondytex.example">contact@pondytex.example</a> (replace with your real email).</div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>LaTeX/TikZ logo (compile locally)</h3>
+          <p class="lead">If you want a logo rendered with LaTeX/TikZ, here's a starter snippet you can compile with <code>pdflatex</code> or include in an Overleaf project.</p>
+          <pre class="code">% Save as pondytex_logo.tex and run pdflatex/xelatex
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+  \shade[ball color=blue!60] (0,0) circle (1.2cm);
+  \node[white,scale=1.6,font=\\sffamily\\bfseries] at (0,0) {PondyTeX};
+\end{tikzpicture}
+\end{document}</pre>
+
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">Notes: For pdflatex remove <code>fontspec</code> if present; compile with xelatex/lualatex for system fonts and crisp vector text.</div>
+        </div>
+      </section>
+      `;
+    }
+
+    function notFoundPage(){
+      return `<div class="card"><h2>Page not found</h2><p class="lead">Sorry — the page you requested doesn't exist.</p></div>`;
+    }
+
+    // --- Form handling ---
+    function onSubmit(e){
+      e.preventDefault();
+      const form = document.getElementById('inquiryForm');
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Preparing message...';
+
+      const action = form.getAttribute('action');
+      if(action.includes('formspree.io')){
+        const data = new FormData(form);
+        fetch(action, {method:'POST',body:data,headers:{'Accept':'application/json'}})
+          .then(r=>r.ok? status.textContent = 'Thank you — inquiry sent. We will reply soon.' : r.json().then(j=>{throw j}))
+          .catch(err=>{ console.error(err); status.textContent = 'Submission failed. Please email us directly.'});
+      } else {
+        const subject = encodeURIComponent('Project inquiry from ' + (form.name.value||''));
+        const body = encodeURIComponent('Service: ' + form.service.value + '\\nBudget: ' + form.budget.value + '\\n\\n' + (form.details.value||''));
+        window.location.href = `mailto:contact@pondytex.example?subject=${subject}&body=${body}`;
+        status.textContent = 'Opening mail client...';
+      }
+    }
+
+    function resetForm(){
+      document.getElementById('inquiryForm').reset();
+    }
+
+    // initialize
+    render('/');
+  </script>
+</body>
+</html>
